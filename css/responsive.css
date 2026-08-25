@@ -1,0 +1,481 @@
+/* ==========================================================================
+   1. MOBILE FIRST BASE STYLES (< 768px)
+   ========================================================================== */
+
+/* Overflow & Smooth Box-Sizing for Mobile Safety */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Typography Fluid Scaling for Small Screens */
+html {
+    font-size: 14px;
+}
+
+/* Container Spacing */
+.act-section {
+    padding: 2.5rem 1rem;
+}
+
+/* Hero & Tree Layout Mechanics */
+.hero-section {
+    min-height: 100vh;
+    height: auto;
+    padding: 60px 0 20px 0;
+    display: flex;
+    flex-direction: column-reverse; /* Tree Top, Message Bottom on Mobile */
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+    overflow: hidden;
+}
+
+.tree-canvas-wrapper {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 320px;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+}
+
+#tree-canvas {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Narrative Text Positioning for Phones */
+.narrative-container,
+.message-container.left-messages {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 90%;
+    max-width: 380px;
+    margin: 15px auto 0 auto;
+    z-index: 10;
+}
+
+/* Glass Card Styling */
+.single-glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 182, 193, 0.6);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.15);
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.single-glass-card .card-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.2rem;
+    color: #8B0032;
+    margin: 0 0 10px 0;
+    text-align: center;
+}
+
+.letter-content {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    color: #4a4a4a;
+    line-height: 1.65;
+    text-align: left;
+    white-space: pre-line;
+    max-height: 55vh;
+    overflow-y: auto;
+    padding-right: 8px;
+}
+
+/* Scrollbar Customization */
+.letter-content::-webkit-scrollbar {
+    width: 6px;
+}
+.letter-content::-webkit-scrollbar-track {
+    background: rgba(255, 192, 203, 0.2);
+    border-radius: 10px;
+}
+.letter-content::-webkit-scrollbar-thumb {
+    background: #ff758f;
+    border-radius: 10px;
+}
+
+/* Typing Cursor */
+.typing-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.1em;
+    background-color: #ff4e6d;
+    margin-left: 3px;
+    vertical-align: middle;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Timeline Single Column Layout for Mobile */
+.timeline-container {
+    max-width: 100%;
+    padding: 1rem 0;
+}
+
+.timeline-line {
+    left: 20px;
+    transform: none;
+}
+
+.timeline-item {
+    width: 100%;
+    padding: 1rem 0 1rem 50px;
+}
+
+.timeline-item.left,
+.timeline-item.right {
+    left: 0;
+    text-align: left;
+}
+
+.timeline-dot {
+    left: 11px !important;
+    right: auto !important;
+    top: 2rem;
+}
+
+.polaroid-card {
+    max-width: 100%;
+    padding: 0.8rem 0.8rem 1.4rem 0.8rem;
+}
+
+.polaroid-img-wrapper {
+    height: 200px;
+}
+
+.polaroid-caption {
+    font-size: 1.2rem;
+}
+
+/* Interactive Celebration Adjustments */
+.cake-wrapper {
+    width: 180px;
+    height: 150px;
+}
+
+.bottom-layer {
+    width: 160px;
+    height: 55px;
+}
+
+.top-layer {
+    width: 110px;
+    height: 45px;
+}
+
+.icing-decor {
+    top: 40px;
+    width: 114px;
+    height: 12px;
+}
+
+.gift-box {
+    width: 100px;
+    height: 100px;
+}
+
+.gift-lid {
+    width: 110px;
+    height: 24px;
+    left: -5px;
+}
+
+.modal-content {
+    padding: 2rem 1.5rem;
+    max-width: 90vw;
+}
+
+.letter-heading {
+    font-size: 1.8rem;
+}
+
+.letter-body p {
+    font-size: 0.95rem;
+}
+
+.start-card {
+    padding: 2rem 1.5rem;
+}
+
+.start-title {
+    font-size: 2.2rem;
+}
+
+.start-btn {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+    width: 100%;
+}
+
+
+/* ==========================================================================
+   2. TABLET RESPONSIVE BREAKPOINT (>= 768px)
+   ========================================================================== */
+@media screen and (min-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+
+    .act-section {
+        padding: 3.5rem 2rem;
+    }
+
+    .hero-section {
+        height: 100vh;
+        flex-direction: row;
+        padding: 0;
+    }
+
+    .tree-canvas-wrapper {
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+    }
+
+    /* Red Box Alignment for Tablet Screens */
+    .narrative-container,
+    .message-container.left-messages {
+        position: absolute;
+        top: 22%;
+        left: 10%;
+        transform: none;
+        width: 440px;
+        max-width: 45vw;
+        margin: 0;
+    }
+
+    .single-glass-card {
+        padding: 2rem;
+    }
+
+    .letter-content {
+        font-size: 1.05rem;
+        max-height: 52vh;
+    }
+
+    /* Gallery Grid: 2 Columns Layout for Tablets */
+    .timeline-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+        padding: 2rem 0;
+    }
+
+    .timeline-line {
+        display: none;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding: 0;
+    }
+
+    .timeline-item.left,
+    .timeline-item.right {
+        left: auto;
+        text-align: center;
+    }
+
+    .timeline-dot {
+        display: none;
+    }
+
+    .polaroid-card {
+        max-width: 320px;
+    }
+
+    .polaroid-img-wrapper {
+        height: 220px;
+    }
+
+    .cake-wrapper {
+        width: 220px;
+        height: 180px;
+    }
+
+    .bottom-layer {
+        width: 200px;
+        height: 70px;
+    }
+
+    .top-layer {
+        width: 140px;
+        height: 55px;
+    }
+
+    .icing-decor {
+        top: 50px;
+        width: 144px;
+        height: 16px;
+    }
+
+    .gift-box {
+        width: 130px;
+        height: 130px;
+    }
+
+    .gift-lid {
+        width: 140px;
+        height: 30px;
+    }
+
+    .start-btn {
+        width: auto;
+    }
+}
+
+
+/* ==========================================================================
+   3. LAPTOP RESPONSIVE BREAKPOINT (>= 1024px)
+   ========================================================================== */
+@media screen and (min-width: 1024px) {
+    html {
+        font-size: 16px;
+    }
+
+    /* Exact Red Box Size and Position Match for Laptops */
+    .narrative-container,
+    .message-container.left-messages {
+        top: 24%;
+        left: 14%;
+        width: 460px;
+        max-width: 38vw;
+    }
+
+    .single-glass-card {
+        padding: 2.2rem 2rem;
+    }
+
+    .letter-content {
+        font-size: 1rem;
+        max-height: 50vh;
+    }
+
+    /* Gallery Grid: 3 Columns Layout for Laptops & Desktops */
+    .timeline-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+    }
+
+    .polaroid-card {
+        max-width: 100%;
+    }
+
+    .polaroid-img-wrapper {
+        height: 240px;
+    }
+}
+
+
+/* ==========================================================================
+   4. DESKTOP RESPONSIVE BREAKPOINT (>= 1440px)
+   ========================================================================== */
+@media screen and (min-width: 1440px) {
+    html {
+        font-size: 18px;
+    }
+
+    .act-section {
+        padding: 5rem 3rem;
+    }
+
+    /* Exact Red Box Size and Position Match for Large Screens */
+    .narrative-container,
+    .message-container.left-messages {
+        top: 24%;
+        left: 14%;
+        width: 500px;
+        max-width: 36vw;
+    }
+
+    .single-glass-card {
+        padding: 2.5rem 2.2rem;
+    }
+
+    .letter-content {
+        font-size: 1.08rem;
+        max-height: 52vh;
+    }
+
+    .section-title {
+        font-size: 3.5rem;
+    }
+
+    .polaroid-img-wrapper {
+        height: 280px;
+    }
+
+    .modal-content {
+        max-width: 650px;
+        padding: 3.5rem 3rem;
+    }
+
+    .letter-heading {
+        font-size: 2.8rem;
+    }
+
+    .letter-body p {
+        font-size: 1.15rem;
+    }
+}
+
+
+/* ==========================================================================
+   5. ULTRA WIDE SCREENS BREAKPOINT (>= 1920px)
+   ========================================================================== */
+@media screen and (min-width: 1920px) {
+    html {
+        font-size: 20px;
+    }
+
+    .narrative-container,
+    .message-container.left-messages {
+        top: 25%;
+        left: 16%;
+        width: 550px;
+    }
+
+    .gallery-section {
+        max-width: 1600px;
+    }
+
+    .timeline-container {
+        gap: 3.5rem;
+    }
+
+    .polaroid-img-wrapper {
+        height: 320px;
+    }
+}

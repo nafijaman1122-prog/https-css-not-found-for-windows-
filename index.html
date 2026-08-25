@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love ❤️</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Stage 0: Initial Screen & Audio Start Overlay -->
+    <section id="start-screen" class="start-screen">
+        <div class="start-card">
+            <div class="heart-pulse-icon">❤️</div>
+            <h1 class="start-title">A Journey of Our Love</h1>
+            <p class="start-subtitle">Turn up your volume and step inside...</p>
+            <button id="start-btn" class="start-btn">Begin Journey ✨</button>
+        </div>
+    </section>
+
+    <!-- Global Music Player Control -->
+    <header class="music-header">
+        <button id="music-toggle" class="music-toggle-btn paused" aria-label="Toggle Music">
+            <span class="music-icon">🎵</span>
+            <span class="equalizer-bar"></span>
+            <span class="equalizer-bar"></span>
+            <span class="equalizer-bar"></span>
+        </button>
+        <audio id="bgm-player" loop preload="auto">
+            <source src="assets/audio/romantic-bgm.mp3" type="audio/mpeg">
+        </audio>
+    </header>
+
+    <!-- Main Viewport Canvas Stage & Multi-Scene Container -->
+    <main id="view-stage" class="view-stage">
+
+      <!-- Stage 1 & 2: Hero Tree Canvas & Star Wish Points -->
+        <section id="act-hero" class="act-section hero-section">
+            
+            <!-- Messages Side (Star Wish Points) -->
+            <div id="narrative-container" class="message-container left-messages">
+                <div class="star-wish-box">
+                    <div class="star-item">
+                        <span class="star-icon">⭐</span>
+                        <p>Hey my girl, my darling, my baby, happy birthday! ❤️</p>
+                    </div>
+                    <div class="star-item">
+                        <span class="star-icon">⭐</span>
+                        <p>May Allah bless you always 🤲</p>
+                    </div>
+                    <div class="star-item">
+                        <span class="star-icon">⭐</span>
+                        <p>And give you some feelings for me... 😉✨</p>
+                    </div>
+                    <div class="star-item">
+                        <span class="star-icon">⭐</span>
+                        <p>Again happy birthday baby, love you too much! 💖</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HTML5 Recursive Tree & Heart Canopy Canvas Wrapper -->
+            <div id="tree-canvas-wrapper" class="tree-canvas-wrapper shift-right">
+                <canvas id="tree-canvas"></canvas>
+            </div>
+            
+            <!-- Ambient Floating Heart Particles Canvas -->
+            <canvas id="ambient-particle-canvas"></canvas>
+
+            <!-- Navigation Scroll Prompt -->
+            <div id="scroll-prompt" class="scroll-prompt hidden">
+                <span>Scroll down for our memories</span>
+                <div class="chevron"></div>
+            </div>
+        </section>
+
+        <!-- Stage 3: Memory Timeline & Polaroid Photo Gallery -->
+        <section id="act-gallery" class="act-section gallery-section">
+            <div class="section-header">
+                <h2 class="section-title">Our Memory Lane</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <!-- Memory Timeline Container -->
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+
+                <article class="timeline-item left">
+                    <div class="timeline-dot"></div>
+                    <div class="polaroid-card" data-tilt>
+                        <div class="polaroid-img-wrapper">
+                            <img src="assets/images/pic2.jpg" alt="Our Special Moment" loading="lazy">
+                        </div>
+                        <p class="polaroid-caption">World Cup Semi-Final late night date... ⚽🌙</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="polaroid-card" data-tilt>
+                        <div class="polaroid-img-wrapper">
+                            <img src="assets/images/pic3.jpg" alt="Our Special Moment" loading="lazy">
+                        </div>
+                        <p class="polaroid-caption">That bright smile and endless laughter ✨</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item left">
+                    <div class="timeline-dot"></div>
+                    <div class="polaroid-card" data-tilt>
+                        <div class="polaroid-img-wrapper">
+                            <img src="assets/images/pic4.jpg" alt="Our Special Moment" loading="lazy">
+                        </div>
+                        <p class="polaroid-caption">World Cup Final night with you 🏆❤️</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="polaroid-card" data-tilt>
+                        <div class="polaroid-img-wrapper">
+                            <img src="assets/images/pic8.jpg" alt="Our Special Moment" loading="lazy">
+                        </div>
+                        <p class="polaroid-caption">Mirror selfie with my whole world 🪞💖</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item left">
+                    <div class="timeline-dot"></div>
+                    <div class="polaroid-card" data-tilt>
+                        <div class="polaroid-img-wrapper">
+                            <img src="assets/images/pic9.jpg" alt="Our Special Moment" loading="lazy">
+                        </div>
+                        <p class="polaroid-caption">Lost in your eyes... Side by side 🌹</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item right">
+                    <div class="timeline-dot"></div>
+                    <div class="polaroid-card" data-tilt>
+                        <div class="polaroid-img-wrapper">
+                            <img src="assets/images/pic10.jpg" alt="Our Special Moment" loading="lazy">
+                        </div>
+                        <p class="polaroid-caption">Forever and beyond, always yours 🎂💖</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Stage 4 & 5: Interactive Birthday Cake, Candle Blowing & Gift Finale -->
+        <section id="act-celebration" class="act-section celebration-section">
+            
+            <div class="celebration-container">
+                <!-- Interactive Birthday Cake -->
+                <div class="cake-stage">
+                    <div id="cake-wrapper" class="cake-wrapper">
+                        <div class="cake-body">
+                            <div class="cake-layer bottom-layer"></div>
+                            <div class="cake-layer top-layer"></div>
+                            <div class="icing-decor"></div>
+                            
+                            <!-- Candle Set -->
+                            <div class="candles-wrapper">
+                                <div class="candle">
+                                    <div class="flame lit"></div>
+                                </div>
+                                <div class="candle">
+                                    <div class="flame lit"></div>
+                                </div>
+                                <div class="candle">
+                                    <div class="flame lit"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p id="cake-instruction" class="instruction-text">Make a wish & click the candles to blow them out! 🕯️</p>
+                </div>
+
+                <!-- Interactive Gift Box -->
+                <div id="gift-stage" class="gift-stage hidden">
+                    <div id="gift-box" class="gift-box">
+                        <div class="gift-lid">
+                            <div class="ribbon-bow"></div>
+                        </div>
+                        <div class="gift-body"></div>
+                    </div>
+                    <p id="gift-instruction" class="instruction-text">Click the gift box to open your surprise! 🎁</p>
+                </div>
+            </div>
+
+            <!-- Fullscreen Finale Fireworks Canvas Engine -->
+            <canvas id="fireworks-canvas"></canvas>
+
+            <!-- Final Birthday Message & Cute GIF Modal Finale -->
+            <div id="letter-modal" class="letter-modal hidden">
+                <div class="final-card-wrapper">
+                    <button id="modal-close" class="modal-close" aria-label="Close Letter">&times;</button>
+                    
+                    <!-- Centered GIF Frame -->
+                    <div class="gif-container">
+                        <img src="assets/images/rose-bouquet.png" alt="Cute Birthday GIF" class="center-gif" id="bouquet-pic">
+                    </div>
+
+                    <!-- Heartbeat Divider -->
+                    <div class="heart-divider">💖 ✨ 💖</div>
+
+                    <!-- Romantic Love Message -->
+                    <div class="final-message-box">
+                        <h2 class="final-title">i love you baby ummmah 💖</h2>
+                        <p class="final-text">
+                            amr shate e thaiko amra akshte amder dream puron korbo
+                        </p>
+                        <p class="final-text highlight-text">
+                            and i love you too much baby more then i say... 💍✨
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Photo Gallery Lightbox Overlay -->
+    <div id="lightbox" class="lightbox hidden">
+        <span id="lightbox-close" class="lightbox-close">&times;</span>
+        <img id="lightbox-img" class="lightbox-img" src="" alt="Enlarged Memory">
+        <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+
+    <!-- JavaScript Modular Scripts -->
+    <script src="js/music.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/particle.js"></script>
+    <script src="js/tree.js"></script>
+    <script src="js/typing.js"></script>
+    <script src="js/timeline.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/cake.js"></script>
+    <script src="js/gift.js"></script>
+    <script src="js/fireworks.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Sequenced Animation for Wish Points -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startBtn = document.getElementById('start-btn');
+            const showCards = () => {
+                const items = document.querySelectorAll('.star-item');
+                items.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.add('visible');
+                    }, 600 + (index * 450));
+                });
+            };
+
+            if (startBtn) {
+                startBtn.addEventListener('click', () => {
+                    setTimeout(showCards, 800);
+                });
+            } else {
+                setTimeout(showCards, 800);
+            }
+        });
+    </script>
+</body>
+</html>

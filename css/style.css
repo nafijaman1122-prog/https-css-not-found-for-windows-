@@ -1,0 +1,828 @@
+/* ==========================================================================
+   1. CSS RESET & INITIAL SETUP
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    width: 100vw;
+    overflow-x: hidden;
+    font-family: var(--font-primary);
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   2. ROOT DESIGN VARIABLES
+   ========================================================================== */
+:root {
+    /* Color Palette - Premium Soft Pastel Pink Palette */
+    --bg-base: #ffe5ec;
+    --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #ffe4e8 35%, #ffccd5 70%, #ffb3c6 100%);
+    --primary-pink: #ff4d6d;
+    --secondary-pink: #ff758f;
+    --accent-pink: #c9184a;
+    --soft-blush: #fff5f7;
+    --gold-accent: #ffb703;
+    
+    /* Text Colors */
+    --text-main: #590d22;
+    --text-muted: #800f2f;
+    --text-light: #a4133c;
+    --text-white: #ffffff;
+
+    /* Typography Fonts */
+    --font-primary: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-handwriting: 'Dancing Script', cursive;
+    --font-script: 'Great Vibes', cursive;
+
+    /* Glassmorphism Styles */
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-bg-hover: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.37);
+    --glass-blur: blur(16px);
+
+    /* UI Layout & Spacing */
+    --header-height: 80px;
+    --container-max-width: 1200px;
+    --border-radius-sm: 8px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 24px;
+    --border-radius-pill: 50px;
+    
+    /* Depth Layers */
+    --z-background: -1;
+    --z-canvas: 1;
+    --z-content: 10;
+    --z-fixed: 100;
+    --z-overlay: 1000;
+}
+
+/* ==========================================================================
+   3. GLOBAL TYPOGRAPHY
+   ========================================================================== */
+h1, h2, h3, h4 {
+    font-family: var(--font-handwriting);
+    font-weight: 700;
+    color: var(--text-main);
+    line-height: 1.2;
+}
+
+p {
+    color: var(--text-muted);
+}
+
+button {
+    font-family: var(--font-primary);
+    border: none;
+    outline: none;
+    cursor: pointer;
+    background: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================================================
+   4. GLASSMORPHISM CARDS & CONTAINERS
+   ========================================================================== */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--glass-shadow);
+}
+
+/* ==========================================================================
+   5. STAGE 0: START SCREEN / OVERLAY
+   ========================================================================== */
+.start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: var(--z-overlay);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-gradient);
+    background-size: 400% 400%;
+}
+
+.start-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--glass-shadow);
+    padding: 3rem 2.5rem;
+    text-align: center;
+    max-width: 480px;
+    width: 90%;
+}
+
+.heart-pulse-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+.start-title {
+    font-size: 2.8rem;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.start-subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.start-btn {
+    background: linear-gradient(135deg, var(--primary-pink), var(--accent-pink));
+    color: var(--text-white);
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: var(--border-radius-pill);
+    box-shadow: 0 4px 20px rgba(255, 77, 109, 0.4);
+}
+
+/* ==========================================================================
+   6. GLOBAL MUSIC PLAYER HEADER
+   ========================================================================== */
+.music-header {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    z-index: var(--z-fixed);
+}
+
+.music-toggle-btn {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    padding: 10px 18px;
+    border-radius: var(--border-radius-pill);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.music-icon {
+    font-size: 1.2rem;
+}
+
+.equalizer-bar {
+    width: 3px;
+    height: 14px;
+    background-color: var(--primary-pink);
+    border-radius: 3px;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   7. MAIN VIEWPORT & STAGE ARCHITECTURE
+   ========================================================================== */
+.view-stage {
+    width: 100%;
+    position: relative;
+}
+
+.act-section {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 1.5rem;
+}
+
+/* Section Common Header */
+.section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.section-title {
+    font-size: 3rem;
+    color: var(--text-main);
+}
+
+.title-underline {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary-pink), var(--secondary-pink));
+    margin: 0.5rem auto 0;
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   8. HERO SECTION & CANVAS WRAPPER (STAGES 1 & 2)
+   ========================================================================== */
+.hero-section {
+    position: relative !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 5vw !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+/* Tree Canvas Container - Shifted Left to Balanced Position */
+.tree-canvas-wrapper {
+    position: absolute !important;
+    right: 14% !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 550px !important;
+    height: 550px !important;
+    z-index: 2 !important;
+    transition: transform 1.2s ease-in-out, right 1.2s ease-in-out !important;
+}
+
+#tree-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+}
+
+#ambient-particle-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: calc(var(--z-canvas) - 1);
+    pointer-events: none;
+}
+
+.scroll-prompt {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-content);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.chevron {
+    width: 12px;
+    height: 12px;
+    border-right: 2px solid var(--primary-pink);
+    border-bottom: 2px solid var(--primary-pink);
+    transform: rotate(45deg);
+}
+
+/* ============================================================================
+   STAR POINT WISH CARDS (LEFT MESSAGE CONTAINER)
+   ============================================================================ */
+.message-container.left-messages {
+    position: absolute !important;
+    left: 12% !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    width: 32vw !important;
+    max-width: 440px !important;
+    z-index: 10 !important;
+}
+
+.star-wish-box {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.star-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 117, 140, 0.5);
+    border-radius: 18px;
+    padding: 14px 20px;
+    box-shadow: 0 10px 25px rgba(255, 77, 109, 0.15);
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.star-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.star-item:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 14px 30px rgba(255, 77, 109, 0.28);
+    border-color: #ff4d6d;
+}
+
+.star-icon {
+    font-size: 1.5rem;
+    filter: drop-shadow(0 0 8px rgba(255, 183, 3, 0.8));
+    animation: starPulse 2s infinite alternate ease-in-out;
+}
+
+@keyframes starPulse {
+    0% { transform: scale(1) rotate(0deg); }
+    100% { transform: scale(1.2) rotate(15deg); }
+}
+
+.star-item p {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #590d22;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   9. STAGE 3: TIMELINE & POLAROID GALLERY
+   ========================================================================== */
+.gallery-section {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+}
+
+.timeline-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    background: linear-gradient(180deg, var(--secondary-pink), var(--primary-pink), var(--bg-base));
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 1.5rem 2.5rem;
+}
+
+.timeline-item.left {
+    left: 0;
+    text-align: right;
+}
+
+.timeline-item.right {
+    left: 50%;
+    text-align: left;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 2.5rem;
+    width: 18px;
+    height: 18px;
+    background: var(--primary-pink);
+    border: 3px solid var(--text-white);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(255, 77, 109, 0.5);
+    z-index: 2;
+}
+
+.timeline-item.left .timeline-dot {
+    right: -9px;
+}
+
+.timeline-item.right .timeline-dot {
+    left: -9px;
+}
+
+.polaroid-card {
+    background: #ffffff;
+    padding: 1rem 1rem 1.8rem 1rem;
+    border-radius: var(--border-radius-sm);
+    box-shadow: 0 12px 30px rgba(89, 13, 34, 0.15);
+    display: inline-block;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+    cursor: pointer;
+}
+
+.polaroid-img-wrapper {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    border-radius: 4px;
+    margin-bottom: 0.8rem;
+    background-color: var(--soft-blush);
+}
+
+.polaroid-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.polaroid-caption {
+    font-family: var(--font-handwriting);
+    font-size: 1.4rem;
+    color: var(--text-main);
+}
+
+/* ==========================================================================
+   10. STAGE 4 & 5: CAKE, CANDLES & GIFT FINALE
+   ========================================================================== */
+.celebration-section {
+    position: relative;
+    overflow: hidden;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    min-height: 100vh;
+}
+
+.celebration-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    z-index: var(--z-content);
+}
+
+/* Interactive Chocolate Cake */
+.cake-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cake-wrapper {
+    position: relative;
+    width: 220px;
+    height: 180px;
+    cursor: pointer;
+}
+
+.cake-body {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cake-layer {
+    background: linear-gradient(135deg, #4a2511 0%, #321608 100%) !important;
+    border: 2px solid #230d04 !important;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(89, 13, 34, 0.1);
+}
+
+.bottom-layer {
+    width: 200px;
+    height: 70px;
+    background: linear-gradient(135deg, #5c2c16 0%, #3a190b 100%) !important;
+}
+
+.top-layer {
+    width: 140px;
+    height: 55px;
+    background: linear-gradient(135deg, #4a2511 0%, #2e1307 100%) !important;
+    margin-bottom: -10px;
+    z-index: 2;
+}
+
+.icing-decor {
+    position: absolute;
+    top: 50px;
+    width: 144px;
+    height: 16px;
+    background: #fff8f0 !important;
+    border-radius: 10px;
+    z-index: 3;
+}
+
+.candles-wrapper {
+    position: absolute;
+    top: 25px;
+    display: flex;
+    gap: 18px;
+    z-index: 4;
+}
+
+.candle {
+    width: 10px;
+    height: 35px;
+    background: repeating-linear-gradient(45deg, #fff, #fff 5px, var(--gold-accent) 5px, var(--gold-accent) 10px);
+    border-radius: 3px;
+    position: relative;
+}
+
+.flame {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(ellipse at bottom, #ffea00, #ff5722);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 12px #ffea00;
+}
+
+.flame.off {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+/* Interactive Gift Box */
+.gift-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto 0 auto;
+    text-align: center;
+}
+
+.gift-stage.hidden {
+    display: none !important;
+}
+
+.gift-box {
+    position: relative;
+    width: 140px;
+    height: 140px;
+    background: linear-gradient(135deg, #d90429 0%, #ef233c 100%);
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(217, 4, 41, 0.35);
+    cursor: pointer;
+    filter: drop-shadow(0 15px 30px rgba(255, 77, 109, 0.6));
+    animation: giftFloat 2.5s ease-in-out infinite;
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.gift-box:hover {
+    transform: scale(1.1) rotate(2deg);
+    filter: drop-shadow(0 20px 40px rgba(255, 77, 109, 0.85));
+}
+
+.gift-lid {
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    width: 160px;
+    height: 35px;
+    background: #b7094c;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.gift-box::before, .gift-lid::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 100%;
+    background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%);
+}
+
+.ribbon-bow {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 25px;
+    background: #ffb703;
+    border-radius: 50% 50% 0 0;
+}
+
+@keyframes giftFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.instruction-text {
+    margin-top: 1.2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+#gift-instruction {
+    margin-top: 20px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #d63384;
+}
+
+#fireworks-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--z-canvas);
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   11. ELEGANT CENTERED GIF & LOVE CARD FINALE MODAL
+   ========================================================================== */
+.letter-modal,
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(35, 18, 25, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 3000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1.5rem;
+}
+
+.final-card-wrapper {
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid #ffb3c1;
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(255, 77, 109, 0.35), 0 0 20px rgba(255, 255, 255, 0.8);
+    padding: 2rem 2.2rem;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    animation: popupCard 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popupCard {
+    0% { transform: scale(0.6) translateY(30px); opacity: 0; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-close,
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: #8b0032;
+    cursor: pointer;
+    line-height: 1;
+    transition: transform 0.2s;
+}
+
+.modal-close:hover {
+    transform: scale(1.2) rotate(90deg);
+}
+
+.gif-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.center-gif {
+    width: 220px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.2);
+    border: 3px solid #ffe5ec;
+    transition: transform 0.3s ease;
+}
+
+.center-gif:hover {
+    transform: scale(1.05);
+}
+
+.heart-divider {
+    font-size: 1.3rem;
+    margin: 0.5rem 0 1rem 0;
+    animation: pulseHeart 1.5s infinite alternate;
+}
+
+@keyframes pulseHeart {
+    0% { transform: scale(0.95); opacity: 0.8; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+
+.final-message-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.final-title {
+    font-family: 'Dancing Script', cursive, sans-serif;
+    font-size: 2.2rem;
+    color: #ff4d6d;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.final-text {
+    font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+    font-size: 1rem;
+    color: #5a0020;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.final-text.highlight-text {
+    color: #c9184a;
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+/* Lightbox Image View */
+.lightbox-img {
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: var(--border-radius-md);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+.lightbox-caption {
+    position: absolute;
+    bottom: 5vh;
+    color: var(--text-white);
+    font-family: var(--font-handwriting);
+    font-size: 1.8rem;
+}
+
+/* Utility */
+.hidden { display: none !important; }
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .message-container.left-messages {
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 90% !important;
+        max-width: 100% !important;
+    }
+    .tree-canvas-wrapper {
+        right: 0 !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+    }
+}

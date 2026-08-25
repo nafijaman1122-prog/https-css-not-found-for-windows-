@@ -1,0 +1,392 @@
+/* ==========================================================================
+   1. BACKGROUND & AMBIENT ANIMATIONS
+   ========================================================================== */
+
+/* Smooth multi-color gradient shifting background */
+@keyframes animatedGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+body {
+    animation: animatedGradient 18s ease infinite;
+}
+
+/* Floating Hearts & Particle Ambient Drift */
+@keyframes floatUpAndRotate {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.8;
+    }
+    80% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-100vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Heart Pulse & Glow Effect */
+@keyframes heartPulse {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(255, 77, 109, 0.4));
+    }
+    50% {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 18px rgba(255, 77, 109, 0.8));
+    }
+    100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(255, 77, 109, 0.4));
+    }
+}
+
+.heart-pulse-icon {
+    animation: heartPulse 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+
+/* ==========================================================================
+   2. TREE & CANVAS ANIMATION KEYFRAMES
+   ========================================================================== */
+
+/* Tree Stem/Trunk Bezier Expansion Indicator */
+@keyframes treeBloomGrow {
+    0% {
+        opacity: 0;
+        transform: scaleY(0);
+        transform-origin: bottom center;
+    }
+    100% {
+        opacity: 1;
+        transform: scaleY(1);
+        transform-origin: bottom center;
+    }
+}
+
+/* Individual Heart Leaf Spawning & Blooming Scale */
+@keyframes leafBloomIn {
+    0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.2) rotate(10deg);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================================================
+   3. FADES, SLIDES & TRANSITIONS
+   ========================================================================== */
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes zoomOut {
+    from {
+        opacity: 0;
+        transform: scale(1.15);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* ==========================================================================
+   4. CAMERA KINEMATICS & CINEMATIC SCENE SHIFTS
+   ========================================================================== */
+
+@keyframes cameraPanLeft {
+    0% {
+        transform: scale(1.2) translateX(0);
+    }
+    100% {
+        transform: scale(1) translateX(-5%);
+    }
+}
+
+@keyframes cameraShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-3px, 2px) rotate(-1deg); }
+    40% { transform: translate(3px, -1px) rotate(1deg); }
+    60% { transform: translate(-2px, -2px) rotate(0.5deg); }
+    80% { transform: translate(2px, 1px) rotate(-0.5deg); }
+}
+
+.camera-shake {
+    animation: cameraShake 0.4s ease-in-out;
+}
+
+
+/* ==========================================================================
+   5. INTERACTIVE CELEBRATION (CAKE, CANDLE, GIFT & FIREWORKS)
+   ========================================================================== */
+
+/* Flame Flickering Dynamics */
+@keyframes flameFlicker {
+    0%, 100% {
+        transform: translateX(-50%) scale(1) rotate(-1deg);
+        box-shadow: 0 0 12px #ffea00, 0 0 24px #ff5722;
+    }
+    25% {
+        transform: translateX(-50%) scale(1.1) rotate(2deg);
+        box-shadow: 0 0 16px #ffea00, 0 0 30px #ff5722;
+    }
+    50% {
+        transform: translateX(-50%) scale(0.95) rotate(-2deg);
+        box-shadow: 0 0 8px #ffea00, 0 0 18px #ff5722;
+    }
+    75% {
+        transform: translateX(-50%) scale(1.05) rotate(1deg);
+        box-shadow: 0 0 14px #ffea00, 0 0 28px #ff5722;
+    }
+}
+
+.flame.lit {
+    animation: flameFlicker 0.6s ease-in-out infinite alternate;
+}
+
+/* Extinguished Candle Smoke */
+@keyframes flameSmoke {
+    0% {
+        opacity: 0.8;
+        transform: translateX(-50%) translateY(0) scale(0.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-25px) scale(2);
+    }
+}
+
+/* Birthday Cake Soft Radial Aura */
+@keyframes cakeGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 15px rgba(255, 183, 3, 0.3));
+    }
+    50% {
+        filter: drop-shadow(0 0 30px rgba(255, 183, 3, 0.6));
+    }
+}
+
+.cake-wrapper {
+    animation: cakeGlow 3s ease-in-out infinite;
+}
+
+/* Gift Box Opening Unlatching */
+@keyframes giftOpenLid {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    30% {
+        transform: translateY(-10px) rotate(-5deg);
+    }
+    100% {
+        transform: translateY(-80px) rotate(-25deg);
+        opacity: 0;
+    }
+}
+
+.gift-box.open .gift-lid {
+    animation: giftOpenLid 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Fireworks Spark Burst Expansion */
+@keyframes fireworkBurst {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================================================
+   6. UI & TEXT INTERACTION ANIMATIONS
+   ========================================================================== */
+
+/* Typewriter Terminal Cursor Caret Blink */
+@keyframes cursorBlink {
+    0%, 100% { border-color: transparent; }
+    50% { border-color: var(--accent-pink); }
+}
+
+.typewriter-box p::after {
+    content: '|';
+    animation: cursorBlink 0.8s infinite;
+    margin-left: 4px;
+    color: var(--accent-pink);
+}
+
+/* Scroll Prompt Downward Bouncing Chevron */
+@keyframes scrollBounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0) rotate(45deg);
+    }
+    40% {
+        transform: translateY(8px) rotate(45deg);
+    }
+    60% {
+        transform: translateY(4px) rotate(45deg);
+    }
+}
+
+.scroll-prompt .chevron {
+    animation: scrollBounce 2s infinite;
+}
+
+/* Buttons Hover Micro-Transitions */
+.start-btn,
+.music-toggle-btn,
+.polaroid-card {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+.start-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(255, 77, 109, 0.6);
+}
+
+.start-btn:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+/* Glassmorphism Card Tilt & Light Reflection Hover */
+.glass-card,
+.start-card,
+.typewriter-box {
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.glass-card:hover,
+.start-card:hover {
+    background: var(--glass-bg-hover);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 12px 40px 0 rgba(255, 182, 193, 0.5);
+}
+
+/* Polaroid Card Floating Tilt Effect */
+.polaroid-card:hover {
+    transform: translateY(-8px) rotate(1.5deg) scale(1.02);
+    box-shadow: 0 20px 40px rgba(89, 13, 34, 0.22);
+}
+
+/* Lightbox & Letter Modal Pop In */
+@keyframes modalPopIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-content {
+    animation: modalPopIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
+/* ==========================================================================
+   7. EQUALIZER & PROGRESS LOADING ANIMATIONS
+   ========================================================================== */
+
+/* Equalizer Bars Wave Animation for Audio Controls */
+@keyframes equalizerWave {
+    0%, 100% { height: 6px; }
+    50% { height: 18px; }
+}
+
+.music-toggle-btn:not(.paused) .equalizer-bar:nth-child(2) {
+    animation: equalizerWave 0.8s ease-in-out infinite;
+}
+
+.music-toggle-btn:not(.paused) .equalizer-bar:nth-child(3) {
+    animation: equalizerWave 0.8s ease-in-out 0.2s infinite;
+}
+
+.music-toggle-btn:not(.paused) .equalizer-bar:nth-child(4) {
+    animation: equalizerWave 0.8s ease-in-out 0.4s infinite;
+}
+
+/* Global Page Spinner Loading Overlay */
+@keyframes continuousRotation {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.spinner {
+    animation: continuousRotation 1.2s linear infinite;
+}
+
+/* Progress Indicator Bar Filler */
+@keyframes progressBarFill {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
